@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Image Analyzer</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div class="background-blobs">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+    </div>
+
+    <div class="container">
+        <header>
+            <h1>AI Image Analyzer</h1>
+            <p>Upload an image to detect objects and get AI insights.</p>
+        </header>
+
+        <main>
+            <div class="input-tabs">
+                <button class="tab-btn active" id="tab-upload">Upload File</button>
+                <button class="tab-btn" id="tab-url">Paste URL</button>
+            </div>
+
+            <div class="upload-section" id="drop-zone">
+                <input type="file" id="file-input" accept="image/png, image/jpeg, image/webp" hidden>
+                <div class="upload-content">
+                    <svg class="upload-icon" width="64" height="64" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                        <polyline points="17 8 12 3 7 8"></polyline>
+                        <line x1="12" y1="3" x2="12" y2="15"></line>
+                    </svg>
+                    <h3>Drag & Drop or Click to Upload</h3>
+                    <p class="subtext">Supports PNG, JPG, WEBP (Max 10MB)</p>
+                </div>
+            </div>
+
+            <div class="url-section hidden" id="url-input-container">
+                <div class="url-input-wrapper">
+                    <input type="url" id="image-url" placeholder="https://example.com/image.jpg">
+                    <button id="url-submit-btn" class="primary-btn">Analyze</button>
+                </div>
+            </div>
+
+            <div id="preview-container" class="hidden">
+                <img id="image-preview" src="" alt="Image Preview">
+                <button id="analyze-btn" class="primary-btn">Analyze Image</button>
+                <button id="reset-btn" class="secondary-btn">Reset</button>
+            </div>
+
+            <div id="loading-indicator" class="hidden">
+                <div class="spinner"></div>
+                <p>Analyzing image with GPT-5.2...</p>
+            </div>
+
+            <div id="results-container" class="hidden">
+                <div class="summary-card">
+                    <h2>Summary</h2>
+                    <p id="summary-text"></p>
+                </div>
+
+                <div class="tags-container" id="labels-container">
+                    <!-- Labels will be injected here -->
+                </div>
+
+                <div class="objects-grid" id="objects-grid">
+                    <!-- Object cards will be injected here -->
+                </div>
+            </div>
+
+            <div id="error-message" class="hidden error-toast"></div>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
